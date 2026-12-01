@@ -13,7 +13,7 @@ function Story({ s, lead }) {
   return (
     <article className={lead ? 'story story--lead' : 'story'}>
       <a href={s.link} target="_blank" rel="noreferrer">
-        {s.thumbnail && <img src={s.thumbnail} alt="" loading={lead ? 'eager' : 'lazy'} />}
+        {s.thumbnail && <img src={s.thumbnail} alt="" loading={lead ? 'eager' : 'lazy'} onError={(e) => (e.currentTarget.hidden = true)} />}
         <div>
           <h3>{s.title}</h3>
           <p className="story__meta">
