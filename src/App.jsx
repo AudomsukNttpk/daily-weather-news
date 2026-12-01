@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
-import { DEMO, explain, geocode, loadNews, loadWeather } from './api.js'
-import { News } from './News.jsx'
-import { Forecast, Hero } from './Weather.jsx'
+import { DEMO, explain, geocode, loadNews, loadWeather } from './lib/api.js'
+import { News } from './components/News.jsx'
+import { Forecast, Hero } from './components/Weather.jsx'
 
 const BANGKOK = { lat: 13.7563, lon: 100.5018, label: 'กรุงเทพมหานคร' }
 

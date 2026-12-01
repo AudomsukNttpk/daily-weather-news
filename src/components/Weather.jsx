@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { localDate } from './forecast.js'
+import { localDate } from '../lib/forecast.js'
 
 const icon = (code, size = '4x') => `https://openweathermap.org/img/wn/${code}@${size}.png`
 const deg = (n) => `${Math.round(n)}°`
