@@ -22,6 +22,7 @@ npm run dev
 
 Vite proxy (`vite.config.js`) เป็นตัวใส่ API key ฝั่งเซิร์ฟเวอร์ เพื่อไม่ให้ key หลุดไปอยู่ในโค้ดฝั่งเบราว์เซอร์
 และเพราะ SerpApi ไม่รองรับการเรียกจากเบราว์เซอร์โดยตรง (ไม่มี CORS) จึงใช้ได้กับ `npm run dev` / `npm run preview`
+**ห้ามเปิดให้คนอื่นเข้าถึง** (เช่น `--host` หรือรัน `preview` บนเซิร์ฟเวอร์สาธารณะ) เพราะ proxy จะส่งทุกคำขอไปพร้อม key ของคุณ ใครก็ใช้โควตาคุณได้
 ถ้าจะ deploy เป็น static site ต้องเปลี่ยน proxy เป็น serverless function ที่ `/api/weather` และ `/api/news`
 
 ## สคริปต์

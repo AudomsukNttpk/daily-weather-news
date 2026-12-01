@@ -1,5 +1,6 @@
 import { demoNews, demoWeather } from './demo.js'
 import { groupDaily } from './forecast.js'
+import { flattenNews } from './news.js'
 
 export const DEMO = new URLSearchParams(location.search).has('demo')
 
@@ -41,13 +42,15 @@ export async function loadNews(query = 'ข่าววันนี้') {
   } catch {
     /* storage unavailable: fetch every time */
   }
-  const data = await get(`/api/news?${qs({ q: query, gl: 'th', hl: 'th' })}`)
-  // some results are clusters: no top-level link, the articles sit in stories[]
-  const items = (data.news_results ?? []).flatMap((r) => (r.link ? [r] : (r.stories ?? [])))
-  try {
-    localStorage.setItem(key, JSON.stringify(items))
-  } catch {
-    /* ignore */
+  const items = flattenNews((await get(`/api/news?${qs({ q: query, gl: 'th', hl: 'th' })}`)).news_results)
+  if (items.length) {
+    try {
+      // drop earlier days so storage never fills up; empty results are not cached
+      Object.keys(localStorage).filter((k) => k.startsWith('news:')).forEach((k) => localStorage.removeItem(k))
+      localStorage.setItem(key, JSON.stringify(items))
+    } catch {
+      /* ignore */
+    }
   }
   return items
 }

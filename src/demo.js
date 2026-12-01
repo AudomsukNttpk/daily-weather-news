@@ -26,7 +26,7 @@ export const demoWeather = {
     ['04d', 'เมฆมาก', 24, 32, 0.2],
     ['01d', 'ท้องฟ้าแจ่มใส', 23, 33, 0],
   ].map(([icon, description, min, max, pop], i) => ({
-    key: new Date((now + i * DAY) * 1000).toISOString().slice(0, 10),
+    key: new Date((now + 7 * 3600 + i * DAY) * 1000).toISOString().slice(0, 10), // Bangkok date
     icon,
     description,
     min,

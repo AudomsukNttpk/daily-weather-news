@@ -1,12 +1,14 @@
 import { useState } from 'react'
+import { localDate } from './forecast.js'
 
 const icon = (code, size = '4x') => `https://openweathermap.org/img/wn/${code}@${size}.png`
 const deg = (n) => `${Math.round(n)}°`
 // OpenWeather timestamps + city offset → "HH:MM" in the city's own time
 const clock = (ts, tz) =>
   new Date((ts + tz) * 1000).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' })
-const weekday = (key, i) =>
-  i === 0 ? 'วันนี้' : new Date(`${key}T00:00:00Z`).toLocaleDateString('th-TH', { weekday: 'long', timeZone: 'UTC' })
+// the forecast can start tomorrow late in the evening, so compare dates instead of trusting position
+const weekday = (key, today) =>
+  key === today ? 'วันนี้' : new Date(`${key}T00:00:00Z`).toLocaleDateString('th-TH', { weekday: 'long', timeZone: 'UTC' })
 
 export function Message({ children, tone }) {
   return (
@@ -77,7 +79,7 @@ function Current({ now, label }) {
         {label ?? now.name}
       </h1>
       <div className="hero__now">
-        <img src={icon(w.icon)} alt="" width="160" height="160" fetchpriority="high" />
+        <img src={icon(w.icon)} alt="" width="160" height="160" fetchPriority="high" />
         <p className="hero__temp">{deg(now.main.temp)}</p>
       </div>
       <p className="tile__lead">{w.description}</p>
@@ -95,6 +97,7 @@ function Current({ now, label }) {
 
 export function Forecast({ wx }) {
   if (wx.status !== 'ok') return null
+  const today = localDate(wx.data.now.dt, wx.data.now.timezone)
   return (
     <section className="section" aria-labelledby="fc-h">
       <div className="wrap">
@@ -103,9 +106,9 @@ export function Forecast({ wx }) {
           พยากรณ์รายวัน
         </h2>
         <ul className="days">
-          {wx.data.days.map((d, i) => (
+          {wx.data.days.map((d) => (
             <li key={d.key} className="day">
-              <p className="day__name">{weekday(d.key, i)}</p>
+              <p className="day__name">{weekday(d.key, today)}</p>
               <img src={icon(d.icon, '2x')} alt={d.description} width="64" height="64" loading="lazy" />
               <p className="day__temp">
                 <strong>{deg(d.max)}</strong> <span>{deg(d.min)}</span>

@@ -1,6 +1,15 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { groupDaily } from './forecast.js'
+import { groupDaily, localDate } from './forecast.js'
+
+test('localDate uses the city offset, not the machine zone', () => {
+  assert.equal(localDate(Date.parse('2026-12-01T17:30:00Z') / 1000, 7 * 3600), '2026-12-02')
+})
+
+test('returns at most 5 days', () => {
+  const pts = Array.from({ length: 40 }, (_, i) => pt(new Date(Date.UTC(2026, 11, 1, 22 + i * 3)).toISOString(), 20, 30, '01d'))
+  assert.equal(groupDaily(pts, 7 * 3600).length, 5)
+})
 
 const pt = (iso, min, max, icon, pop = 0) => ({
   dt: Date.parse(iso) / 1000,

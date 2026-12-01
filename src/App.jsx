@@ -30,13 +30,24 @@ function useAsync(load, dep) {
   return res.dep === dep ? res : { status: 'loading' }
 }
 
-const today = new Date().toLocaleDateString('th-TH', { dateStyle: 'full' })
+const formatToday = () => new Date().toLocaleDateString('th-TH', { dateStyle: 'full' })
+
+// Re-checks every minute so a tab left open past midnight shows the new date.
+function useToday() {
+  const [today, setToday] = useState(formatToday)
+  useEffect(() => {
+    const id = setInterval(() => setToday(formatToday()), 60_000)
+    return () => clearInterval(id)
+  }, [])
+  return today
+}
 
 export default function App() {
   const [place, setPlace] = useState(saved)
   const [searchError, setSearchError] = useState('')
   const wx = useAsync(() => loadWeather(place), place)
   const news = useAsync(() => loadNews(), 'news')
+  const today = useToday()
 
   const pick = (p) => {
     setSearchError('')
