@@ -22,7 +22,8 @@ export function explain(e) {
 export async function geocode(name) {
   if (DEMO) return { lat: 13.7563, lon: 100.5018, label: name }
   const [hit] = await get(`/api/weather/geo/1.0/direct?${qs({ q: name, limit: 1 })}`)
-  return hit && { lat: hit.lat, lon: hit.lon, label: hit.local_names?.th ?? hit.name }
+  // keep what the user typed if it is Thai: OpenWeather's Thai names can be official ones like "เทศบาลนครเชียงใหม่"
+  return hit && { lat: hit.lat, lon: hit.lon, label: /[ก-๙]/.test(name) ? name : (hit.local_names?.th ?? hit.name) }
 }
 
 export async function loadWeather({ lat, lon }) {
